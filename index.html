@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book Notebook</title>
+</div>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#d6c6a5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.book{
+width:350px;
+height:500px;
+background:#fffdf5;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+overflow:hidden;
+position:relative;
+}
+
+.page{
+width:100%;
+height:100%;
+padding:20px;
+box-sizing:border-box;
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+textarea{
+width:100%;
+height:390px;
+border:none;
+outline:none;
+resize:none;
+font-size:18px;
+background:transparent;
+}
+
+.controls{
+position:absolute;
+bottom:10px;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:0 20px;
+box-sizing:border-box;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.pageNo{
+position:absolute;
+top:10px;
+right:20px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="book">
+
+<div class="page active">
+<div class="pageNo">Page 1</div>
+<textarea placeholder="Write here..."></textarea>
+</div>
+
+<div class="page">
+<div class="pageNo">Page 2</div>
+<textarea placeholder="Write here..."></textarea>
+</div>
+
+<div class="page">
+<div class="pageNo">Page 3</div>
+<textarea placeholder="Write here..."></textarea>
+</div>
+
+<div class="controls"><button onclick="addPage()">➕ Add Page</button>
+<button onclick="deletePage()">🗑 Delete</button>
+<button onclick="prev()">◀</button>
+<button onclick="next()">▶</button>
+</div>
+
+</div>
+
+<script>
+
+let pages=document.querySelectorAll(".page");
+let current=0;
+
+function flipAnimation();{
+pages.forEach((p,i)=>{
+p.classList.toggle("active",i===current);
+});
+}
+
+function next(){
+if(current<pages.length-1){
+current++;
+showPage();
+}
+}
+
+<script>
+let current = 0;
+let pages = document.querySelectorAll(".page");
+
+function showPage() {
+    pages.forEach((page, index) => {
+        page.classList.toggle("active", index === current);
+    });
+}
+
+function flipAnimation() {
+    pages.forEach((page, index) => {
+        if (index < current) {
+            page.classList.add("flipped");
+        } else {
+            page.classList.remove("flipped");
+        }
+    });
+
+    showPage();
+}
+
+function next() {
+    if (current < pages.length - 1) {
+        current++;
+        flipAnimation();
+    }
+}
+
+function prev() {
+    if (current > 0) {
+        current--;
+        flipAnimation();
+    }
+}
+</script>
+}
+}
+
+</script>
+<script>
+let current = 0;
+let pages = document.querySelectorAll(".page");
+
+function showPage() {
+    pages.forEach((page, index) => {
+        page.classList.toggle("active", index === current);
+    });
+}
+
+function flipAnimation() {
+    pages.forEach((page, index) => {
+        if (index < current) {
+            page.classList.add("flipped");
+        } else {
+            page.classList.remove("flipped");
+        }
+    });
+
+    showPage();
+}
+
+function next() {
+    if (current < pages.length - 1) {
+        current++;
+        flipAnimation();
+    }
+}
+
+function prev() {
+    if (current > 0) {
+        current--;
+        flipAnimation();
+    }
+}
+  <div id="lockScreen">
+    <h2>🔒 My Notebook</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="unlock()">Open Notebook</button>
+</div>
+
+<div id="app" style="display:none;">
+    <!-- اپنی پوری نوٹ بک یہاں رکھیں -->
+</div>
+</script>
+  <div class="toolbar">
+    <input type="text" id="searchBox" placeholder="Search notes...">
+    <button onclick="searchNote()">🔍 Search</button>
+    <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+  </div>
+  <button onclick="exportPDF()">📄 Export PDF</button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
